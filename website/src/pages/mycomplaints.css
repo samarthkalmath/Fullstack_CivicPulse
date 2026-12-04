@@ -1,0 +1,163 @@
+
+.my-complaints-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+  color: #172b4d;
+}
+
+.my-complaints-header {
+  margin-bottom: 30px;
+}
+
+.complaints-tag {
+  color: #1769e0;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.my-complaints-header h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.my-complaints-header p {
+  color: #8290a6;
+  font-size: 14px;
+}
+
+.complaint-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: white;
+  padding: 24px;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(30, 60, 100, 0.04);
+  transition: 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(30, 60, 100, 0.09);
+}
+
+.summary-card span {
+  color: #8290a6;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  font-size: 30px;
+  margin-top: 15px;
+  color: #1769e0;
+}
+
+.complaints-table-card {
+  background: white;
+  padding: 27px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(30, 60, 100, 0.04);
+}
+
+.complaints-table-heading {
+  margin-bottom: 25px;
+}
+
+.complaints-table-heading h2 {
+  font-size: 19px;
+}
+
+.complaints-table-heading p {
+  color: #8290a6;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.complaints-table-wrapper {
+  overflow-x: auto;
+}
+
+.my-complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.my-complaints-table th,
+.my-complaints-table td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.my-complaints-table th {
+  color: #8290a6;
+  font-weight: normal;
+}
+
+.complaint-id {
+  color: #1769e0;
+  font-weight: bold;
+}
+
+.complaint-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.complaint-status.pending {
+  background: #fff3d9;
+  color: #a66b00;
+}
+
+.complaint-status.in-progress {
+  background: #e5f0ff;
+  color: #1769e0;
+}
+
+.complaint-status.resolved,
+.complaint-status.approved {
+  background: #e0f7eb;
+  color: #16834d;
+}
+
+.complaint-status.pending-approval {
+  background: #fff3d9;
+  color: #a66b00;
+}
+
+.complaint-status.rejected {
+  background: #fde8e8;
+  color: #c81e1e;
+}
+
+@media (max-width: 850px) {
+  .complaint-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .my-complaints-page {
+    padding: 20px;
+  }
+
+  .complaint-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .complaints-table-card {
+    padding: 15px;
+  }
+}

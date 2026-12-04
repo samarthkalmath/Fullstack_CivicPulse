@@ -1,0 +1,160 @@
+
+.report-page {
+  min-height: 100vh;
+  padding: 45px 6%;
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+  color: #172b4d;
+}
+
+.report-header {
+  max-width: 850px;
+  margin: 0 auto 30px;
+}
+
+.report-tag {
+  color: #1769e0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.report-header h1 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.report-header p {
+  color: #718096;
+  line-height: 1.6;
+}
+
+.report-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(20, 39, 70, 0.07);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.form-subtitle {
+  color: #8793a5;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.report-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.report-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-group input,
+.report-group select,
+.report-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: #172b4d;
+  transition: 0.2s;
+}
+
+.report-group input:focus,
+.report-group select:focus,
+.report-group textarea:focus {
+  border-color: #1769e0;
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.1);
+}
+
+.report-group textarea {
+  resize: vertical;
+}
+
+.report-row {
+  display: flex;
+  gap: 20px;
+}
+
+.selected-photo {
+  color: #1769e0;
+  font-size: 13px;
+}
+
+.report-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #1769e0;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.report-submit:hover {
+  background: #1052b5;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .report-page {
+    padding: 30px 5%;
+  }
+
+  .report-card {
+    padding: 22px;
+  }
+
+  .report-header h1 {
+    font-size: 27px;
+  }
+
+  .report-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.back-dashboard-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #102a56;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 15px;
+}
+
+.back-dashboard-btn:hover {
+  background: #1769e0;
+  transform: translateX(-4px);
+  box-shadow: 0 5px 15px rgba(23, 105, 224, 0.25);
+}

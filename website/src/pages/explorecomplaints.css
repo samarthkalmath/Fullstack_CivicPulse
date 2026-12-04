@@ -1,0 +1,266 @@
+
+.explore-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+  color: #172b4d;
+}
+
+/* Header */
+.explore-header {
+  background: linear-gradient(120deg, #102a56, #2468c9);
+  color: white;
+  padding: 35px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.explore-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #b8d5ff;
+  font-weight: bold;
+}
+
+.explore-header h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.explore-header p {
+  color: #dce8fa;
+  font-size: 14px;
+}
+
+/* Statistics */
+.explore-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.explore-stats div {
+  background: white;
+  padding: 23px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(20, 40, 80, 0.05);
+}
+
+.explore-stats span {
+  color: #7c8799;
+  font-size: 14px;
+}
+
+.explore-stats h2 {
+  font-size: 28px;
+  margin-top: 12px;
+  color: #102a56;
+}
+
+/* Search and Filters */
+.explore-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  margin-bottom: 30px;
+}
+
+.explore-filters input,
+.explore-filters select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+}
+
+.explore-filters input:focus,
+.explore-filters select:focus {
+  border-color: #2468c9;
+  box-shadow: 0 0 0 3px rgba(36, 104, 201, 0.1);
+}
+
+/* Results */
+.explore-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.explore-results-heading h2 {
+  font-size: 21px;
+}
+
+.explore-results-heading span {
+  color: #7c8799;
+  font-size: 13px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Complaint Cards */
+.explore-card {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  border: 1px solid #edf0f5;
+  transition: 0.3s ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(20, 40, 80, 0.09);
+}
+
+.explore-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.explore-icon {
+  font-size: 27px;
+}
+
+.explore-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.explore-status.pending {
+  background: #fff3d6;
+  color: #b77900;
+}
+
+.explore-status.in-progress {
+  background: #e3efff;
+  color: #2468c9;
+}
+
+.explore-status.resolved {
+  background: #dff7e9;
+  color: #16834a;
+}
+
+.explore-category {
+  color: #2468c9;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.explore-card h3 {
+  font-size: 19px;
+  margin: 9px 0;
+}
+
+.explore-card > p {
+  color: #7c8799;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.explore-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #68758a;
+  font-size: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.explore-id {
+  border-top: 1px solid #edf0f5;
+  padding-top: 13px;
+  margin-top: 15px;
+  color: #9aa4b2;
+  font-size: 11px;
+}
+
+.no-complaints {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+  grid-column: 1 / -1;
+}
+
+.no-complaints p {
+  color: #7c8799;
+  margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .explore-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .explore-filters input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-page {
+    padding: 15px;
+  }
+
+  .explore-header {
+    padding: 24px;
+  }
+
+  .explore-header h1 {
+    font-size: 23px;
+  }
+
+  .explore-stats {
+    gap: 10px;
+  }
+
+  .explore-stats div {
+    padding: 15px;
+  }
+
+  .explore-stats h2 {
+    font-size: 23px;
+  }
+
+  .explore-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-filters input {
+    grid-column: auto;
+  }
+
+  .explore-results-heading {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+}
