@@ -7,7 +7,15 @@
 
 .app-container {
   min-height: 100vh;
-  background: #f4f7fc;
+  background-color: #f4f7fc;
+  background-image: linear-gradient(
+      rgba(244, 247, 252, 0.84),
+      rgba(244, 247, 252, 0.88)
+    ),
+    url("./assets/login-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #172b4d;
   font-family: Arial, sans-serif;
 }
