@@ -23,6 +23,50 @@ function isAdminRoute() {
   return pathname === "/admin" || hash === "#admin" || hash === "#/admin";
 }
 
+function loadSavedUsers() {
+  const users = [];
+  try {
+    const list = JSON.parse(localStorage.getItem("civicUsers") || "[]");
+    if (Array.isArray(list)) {
+      users.push(...list);
+    }
+    const legacy = JSON.parse(localStorage.getItem("civicUser") || "null");
+    if (
+      legacy &&
+      legacy.email &&
+      !users.some((u) => u.email === legacy.email.toLowerCase())
+    ) {
+      users.push({
+        ...legacy,
+        email: legacy.email.toLowerCase(),
+      });
+    }
+  } catch {
+    // Ignore malformed localStorage data.
+  }
+  return users;
+}
+
+function saveUserRecord(user) {
+  try {
+    const normalized = {
+      ...user,
+      email: String(user.email || "").trim().toLowerCase(),
+    };
+    const existing = loadSavedUsers();
+    const index = existing.findIndex((u) => u.email === normalized.email);
+    if (index >= 0) {
+      existing[index] = { ...existing[index], ...normalized };
+    } else {
+      existing.push(normalized);
+    }
+    localStorage.setItem("civicUsers", JSON.stringify(existing));
+    localStorage.setItem("civicUser", JSON.stringify(normalized));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 function App() {
   const [isRegister, setIsRegister] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -78,9 +122,7 @@ function App() {
     e.preventDefault();
     setError("");
 
-    const savedUser = JSON.parse(
-      localStorage.getItem("civicUser") || "null"
-    );
+    const savedUsers = loadSavedUsers();
 
     if (isRegister) {
       const newUser = {
@@ -91,14 +133,14 @@ function App() {
 
       try {
         await registerUserApi(newUser);
-        localStorage.setItem("civicUser", JSON.stringify(newUser));
+        saveUserRecord(newUser);
       } catch (err) {
         if (err instanceof TypeError) {
-          if (savedUser && savedUser.email === newUser.email) {
+          if (savedUsers.some((u) => u.email === newUser.email)) {
             setError("This email is already registered. Please login.");
             return;
           }
-          localStorage.setItem("civicUser", JSON.stringify(newUser));
+          saveUserRecord(newUser);
         } else {
           setError(err.message);
           return;
@@ -118,20 +160,17 @@ function App() {
           email: normalizedEmail,
           password,
         });
-        localStorage.setItem(
-          "civicUser",
-          JSON.stringify({ ...user, password })
-        );
+        saveUserRecord({ ...user, password });
       } catch (err) {
         if (err instanceof TypeError) {
-          if (
-            !savedUser ||
-            savedUser.email !== normalizedEmail ||
-            savedUser.password !== password
-          ) {
+          const matchedUser = savedUsers.find(
+            (u) => u.email === normalizedEmail && u.password === password
+          );
+          if (!matchedUser) {
             setError("Invalid email or password. Please register first.");
             return;
           }
+          localStorage.setItem("civicUser", JSON.stringify(matchedUser));
         } else {
           setError(err.message);
           return;
