@@ -2,7 +2,15 @@
 .report-page {
   min-height: 100vh;
   padding: 45px 6%;
-  background: #f4f7fc;
+  background-color: #f4f7fc;
+  background-image: linear-gradient(
+      rgba(244, 247, 252, 0.82),
+      rgba(244, 247, 252, 0.86)
+    ),
+    url("../assets/report-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   font-family: Arial, sans-serif;
   color: #172b4d;
 }
