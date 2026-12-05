@@ -74,6 +74,13 @@ function App() {
   const [currentPage, setCurrentPage] = useState("dashboard");
   const [isAdminPage, setIsAdminPage] = useState(() => isAdminRoute());
   const [complaints, setComplaints] = useState(() => loadComplaints());
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("civicUser") || "null");
+    } catch {
+      return null;
+    }
+  });
   const [error, setError] = useState("");
 
   const [name, setName] = useState("");
@@ -155,12 +162,14 @@ function App() {
       setPassword("");
     } else {
       const normalizedEmail = email.trim().toLowerCase();
+      let loggedInUser;
       try {
         const user = await loginUserApi({
           email: normalizedEmail,
           password,
         });
-        saveUserRecord({ ...user, password });
+        loggedInUser = { ...user, password };
+        saveUserRecord(loggedInUser);
       } catch (err) {
         if (err instanceof TypeError) {
           const matchedUser = savedUsers.find(
@@ -170,6 +179,7 @@ function App() {
             setError("Invalid email or password. Please register first.");
             return;
           }
+          loggedInUser = matchedUser;
           localStorage.setItem("civicUser", JSON.stringify(matchedUser));
         } else {
           setError(err.message);
@@ -177,6 +187,7 @@ function App() {
         }
       }
 
+      setCurrentUser(loggedInUser);
       setIsLoggedIn(true);
       setCurrentPage("dashboard");
     }
@@ -322,7 +333,16 @@ function App() {
         <div>
           <button
             className="back-dashboard-btn"
-            onClick={() => setCurrentPage("dashboard")}
+            onClick={() => {
+              try {
+                setCurrentUser(
+                  JSON.parse(localStorage.getItem("civicUser") || "null")
+                );
+              } catch {
+                // Ignore storage errors.
+              }
+              setCurrentPage("dashboard");
+            }}
           >
             ← Back to Dashboard
           </button>
@@ -335,6 +355,7 @@ function App() {
     return (
       <Dashboard
         complaints={complaints}
+        userName={currentUser?.name || currentUser?.email?.split("@")[0]}
         onReportProblem={() => setCurrentPage("report")}
         onMyComplaints={() => setCurrentPage("complaints")}
         onMyProfile={() => setCurrentPage("profile")}

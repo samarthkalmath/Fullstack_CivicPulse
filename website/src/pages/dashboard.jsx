@@ -1,8 +1,18 @@
 import "./dashboard.css";
 import { getComplaintStats, INITIAL_COMPLAINTS } from "../data/complaints";
 
+function getStoredUserName() {
+  try {
+    const savedUser = JSON.parse(localStorage.getItem("civicUser") || "null");
+    return savedUser?.name || savedUser?.email?.split("@")[0] || "";
+  } catch {
+    return "";
+  }
+}
+
 function Dashboard({
   complaints = INITIAL_COMPLAINTS,
+  userName,
   onReportProblem,
   onMyComplaints,
   onMyProfile,
@@ -10,6 +20,8 @@ function Dashboard({
   const stats = getComplaintStats(complaints);
   const recentComplaints = complaints.slice(0, 3);
   const formatCount = (count) => String(count).padStart(2, "0");
+  const displayName = (userName || getStoredUserName()).trim() || "Citizen";
+  const avatarInitial = displayName.charAt(0).toUpperCase();
 
   return (
     <div className="dashboard">
@@ -52,14 +64,14 @@ function Dashboard({
           </div>
 
           <div className="user-profile">
-            <div className="avatar">U</div>
-            <span>Citizen</span>
+            <div className="avatar">{avatarInitial}</div>
+            <span>{displayName}</span>
           </div>
         </header>
 
         <section className="welcome-banner">
           <div>
-            <h1>Hello, Citizen! 👋</h1>
+            <h1>Hello, {displayName}! 👋</h1>
             <p>
               Together, let's make our city cleaner,
               safer and better.
